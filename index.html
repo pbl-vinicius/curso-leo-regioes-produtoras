@@ -487,7 +487,7 @@ body{font-family:"DM Sans",sans-serif}
   function summary(sec, key, pts) {
     const sum = $('.sum', sec), sov = $('.sov', sec);
     if (!pts) { sum.classList.remove('on'); sov.classList.remove('on'); return; }
-    const idx = pts.map((p, i) => i).sort((x, y) => pts[x].x - pts[y].x);
+    const idx = pts.map((p, i) => i); if (key !== 'deg3') idx.sort((x, y) => pts[x].x - pts[y].x);
     sum.innerHTML = idx.map((fi, c) => { const d = FICHAS[key][fi]; return `<div class="fc" style="--i:${c}"><em>${d.tag}</em><h3>${d.nm}</h3><dl>${d.rows.map(r => `<div><dt>${r[0]}</dt><dd${r[1] ? '' : ' class="pend"'}>${r[1] || 'a confirmar'}</dd></div>`).join('')}</dl></div>`; }).join('');
     const cw = (1280 - 112 - 44) / 3, top = 720 - 26 - sum.offsetHeight;
     sov.innerHTML = idx.map((fi, c) => { const p = pts[fi], x = 56 + c * (cw + 22) + cw / 2; return `<line pathLength="1" style="--i:${c}" x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${top}" stroke="${N}" stroke-width="2.5" stroke-linecap="round"/><g><circle cx="${(p.x + 2).toFixed(1)}" cy="${(p.y + 2).toFixed(1)}" r="8" fill="${N}"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="8" fill="${P}" stroke="${N}" stroke-width="2.5"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="${C}"/></g>`; }).join('');
